@@ -1,0 +1,25 @@
+"""Validation of the published giza pack."""
+from giza_common import *
+from giza_base import pyramids
+from PIL import Image
+import gzip
+pk = json.load(open(D + '/pack.json')); H = [P.read_height(SITE, l['height']) for l in pk['levels']]; A = [np.asarray(Image.open(f"{D}/{l['aux']['src']}").convert('RGBA')) for l in pk['levels']]; bad = 0
+def ok(c, m):
+    global bad; bad += not c; print(('ok   ' if c else 'FAIL ') + m)
+def at(R, k, x, z): h = P.half_of(k); return R[k][int((z + h) / (2 * h) * RES), int((x + h) / (2 * h) * RES)]
+py = pyramids(); c = {a: q.mean(0) for a, (q, _) in py.items()}
+r_ = A[6][..., 0].astype(int).copy(); i0 = int((-5000 + 16384) / 16); r_[:i0 - 60] = 0; r_[i0 + 60:] = 0; j_ = np.unravel_index(r_.argmax(), r_.shape); NILE = ((j_[1] + .5) * 16 - 16384, (j_[0] + .5) * 16 - 16384)      # mid-river near z = -5000
+SPOT = {'landing target': (0, 0, 0, 88, 90.5), 'Khufu base': (*c['khufu'], 0, 59.8, 60.2), 'Khafre base': (*c['khafre'], 0, 69.9, 70.3), 'Menkaure base': (*c['menkaure'], 0, 72.5, 72.9), 'Khafre west terrace edge': (595, -363, 0, 74, 83), 'Sphinx floor': (1440, -275, 0, 19, 21.5), 'western cemetery': (800, -720, 0, 60, 74), 'eastern cemetery': (1400, -640, 0, 44, 60),
+        'Nazlet el-Samman': (1750, -300, 0, 15, 22), 'north scarp foot (raw DEM 31.3)': (-300, -900, 0, 29, 34), 'eastern cemetery row 1 (survey 57)': (1336, -640, 0, 53, 59), 'eastern cemetery row 4 (survey 51)': (1407, -600, 0, 48, 55.5), 'G1b queen (survey 56)': (1285, -626, 0, 54, 62), 'Nile at Giza': (*NILE, 1, 13.4, 14.2), 'Mokattam': (15500, -5500, 0, 90, 220), 'Fayoum, Lake Qarun': (-48000, 56000, 1, -46, -42), 'Mediterranean': (0, -200000, 1, -.1, .1), 'Suez gulf': (150000, 60000, 1, -.1, .1)}
+for n, (x, z, w, a, b) in SPOT.items():
+    ks = [k for k in range(11) if max(abs(x), abs(z)) < P.half_of(k) * .98][:3]; h = [round(float(at(H, k, x, z)), 2) for k in ks]; r = [int(at(A, k, x, z)[0]) for k in ks]; ok(all(a <= v <= b for v in h) and all((v > 128) == bool(w) for v in r[:1]), f'{n}: levels {ks} height {h} water {r}')
+for k in range(1, 11): d = np.abs(H[k][512:1536, 512:1536] - H[k - 1].reshape(1024, 2, 1024, 2).mean((1, 3))); ok(d.max() < .15, f'L{k} = box(L{k-1}) max diff {d.max():.3f} m; seam step {np.abs(np.diff(H[k][:, [511, 512]], axis=1))[512:1536].mean() / max(1e-6, np.abs(np.diff(H[k][:, [508, 509]], axis=1))[512:1536].mean()):.2f} x neighbour')
+t = .25; w = H[0][1024 - 120:1024 + 120, 1024 - 120:1024 + 120]; y, x = np.mgrid[-120:120, -120:120] * t; M = np.column_stack([x.ravel(), y.ravel(), np.ones(x.size)]); q = np.linalg.lstsq(M, w.ravel(), rcond=None)[0]; r = (w.ravel() - M @ q); ok(np.abs(r).max() < .35 and math.hypot(q[0], q[1]) < .1, f'target plane: alt {q[2]:.2f}, tilt {100 * math.hypot(q[0], q[1]):.1f} % downhill to {math.degrees(math.atan2(-q[0], q[1])) % 360:.0f} deg, max deviation {np.abs(r).max():.2f} m within 30 m'); ok(A[0][900:1148, 900:1148, 1].max() < 20 and A[0][900:1148, 900:1148, 3].min() > 250, 'no pavement within 30 m of the target')
+B = json.load(gzip.open(D + '/buildings.json.gz')); mon = [shapely.Polygon(q) for q, _ in py.values()]; T = shapely.STRtree([shapely.Polygon(e['p']) for e in B]); ok(not sum(len(T.query(m, predicate='intersects')) for m in mon), 'no building on the pyramids'); ok(not len(T.query(shapely.Point(0, 0).buffer(150), predicate='intersects')), 'no building within 150 m of the target'); ok(all(e['minh'] < e['h'] and len(e['p']) > 2 for e in B), f'{len(B)} buildings well formed')
+ok(all(a[..., 3].min() == 255 for a in A), 'aux.A = 255: no baked shadows'); ok(all(l['color']['type'] == 'file' for l in pk['levels']) and 'esri' not in json.dumps(pk).lower(), 'pack uses baked files only')
+J = json.load(open(D + '/monuments.json')); d = [math.dist(J['pyramids'][0]['centre'], J['pyramids'][i]['centre']) for i in (1, 2)]; ok(abs(d[0] - 486.88) < .1 and abs(d[1] - 936.19) < .3, f'centre distances Khufu-Khafre {d[0]:.2f} (Petrie 486.88), Khufu-Menkaure {d[1]:.2f} (Petrie 936.19)')
+import far_built as _fb
+for k in range(6, 11):                                      # G as a housing weight: towns above 0.5, open land clean
+    g = A[k][..., 1] / 255.; h = _fb.housing(SITE, k); dry = A[k][..., 0] < 100; ok(np.abs(g - h)[dry & (h >= .6)].max() < .01 and g[dry & (h == 0)].max() < .36, f'L{k} aux.G: housing {float((g > .5).mean()):.3f} of the area, elsewhere at most {g[dry & (h == 0)].max():.2f}')
+_dr = json.load(open(os.path.join(P.ROOT, 'tools/geo/giza_drop.json')))['drop']; _h = json.load(gzip.open(os.path.join(P.ROOT, '.cache/city/giza_houses_final.json.gz'))); _t = shapely.STRtree([shapely.Polygon(e['p']) for e in _h]); ok(not len(_t.query(shapely.points([(e['x'], e['z']) for e in _dr]), predicate='intersects')[0]), f'{len(_dr)} dropped houses are gone from the final list ({len(_h)} left)')
+tot = sum(os.path.getsize(f'{D}/{f}') for f in os.listdir(D)); g = lambda s: sum(os.path.getsize(f'{D}/{f}') for f in os.listdir(D) if f.startswith(s)) / 1e6; print('MB', {s: round(g(s), 1) for s in ('height', 'aux', 'color', 'buildings', 'roads', 'areas', 'points', 'monuments')}, 'total', round(tot / 1e6, 1), '| failures', bad)

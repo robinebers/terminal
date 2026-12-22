@@ -1,0 +1,800 @@
+{
+ "version": 1,
+ "mapAttribution": {
+  "palm": "Contains modified Copernicus Sentinel data, Copernicus DEM · Map data © OpenStreetMap contributors",
+  "alps": "Imagery, terrain and buildings © swisstopo",
+  "canyon": "USGS 3DEP, USDA NAIP, Copernicus Sentinel · Map data © OpenStreetMap contributors",
+  "everest": "Contains modified Copernicus Sentinel data, Copernicus DEM · Map data © OpenStreetMap contributors",
+  "giza": "Contains modified Copernicus Sentinel data, Copernicus DEM · Map data © OpenStreetMap contributors"
+ },
+ "sections": [
+  {
+   "title": "Map and terrain",
+   "items": [
+    {
+     "what": "Buildings, roads, coastline: Dubai, Grand Canyon, Khumbu, Giza and Cairo",
+     "author": "OpenStreetMap contributors",
+     "licence": "ODbL 1.0",
+     "url": "https://www.openstreetmap.org/copyright",
+     "note": "The vector files in this game are derived databases and stay under the ODbL"
+    },
+    {
+     "what": "Building footprints missing from OpenStreetMap, Dubai and Cairo",
+     "author": "Microsoft; Google Open Buildings; Overture Maps Foundation",
+     "licence": "ODbL 1.0 and CC BY 4.0",
+     "url": "https://github.com/microsoft/GlobalMLBuildingFootprints"
+    },
+    {
+     "what": "Swiss Alps: imagery, elevation, buildings, roads, names",
+     "author": "© swisstopo",
+     "licence": "Open Government Data",
+     "url": "https://www.swisstopo.admin.ch",
+     "note": "SWISSIMAGE, swissALTI3D, swissSURFACE3D, swissBUILDINGS3D, swissTLM3D, DHM25"
+    },
+    {
+     "what": "Grand Canyon elevation, 3DEP lidar",
+     "author": "U.S. Geological Survey",
+     "licence": "Public domain",
+     "url": "https://www.usgs.gov/3d-elevation-program"
+    },
+    {
+     "what": "Grand Canyon aerial photography, NAIP 2021 and 2023",
+     "author": "USDA Farm Production and Conservation",
+     "licence": "Public domain",
+     "url": "https://planetarycomputer.microsoft.com/dataset/naip"
+    },
+    {
+     "what": "Satellite imagery",
+     "author": "Contains modified Copernicus Sentinel data 2020–2026",
+     "licence": "Copernicus open licence",
+     "url": "https://sentinels.copernicus.eu"
+    },
+    {
+     "what": "Dubai, Khumbu, Cairo and wide-area elevation, GLO-30",
+     "author": "© DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA",
+     "licence": "Copernicus DEM licence",
+     "url": "https://registry.opendata.aws/copernicus-dem/"
+    },
+    {
+     "what": "Built-up areas beyond the mapped houses, Dubai and Cairo",
+     "author": "© ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium",
+     "licence": "CC BY 4.0, modified",
+     "url": "https://esa-worldcover.org"
+    },
+    {
+     "what": "Loading-screen contours",
+     "author": "Terrain Tiles, Mapzen and AWS Open Data",
+     "licence": "Attribution",
+     "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+     "note": "3DEP, SRTM and GMTED2010 courtesy of the U.S. Geological Survey. EU-DEM produced using Copernicus data funded by the European Union"
+    }
+   ]
+  },
+  {
+   "title": "Aircraft and people",
+   "items": [
+    {
+     "what": "AS350 body sections",
+     "author": "Archeopteryxfr, AS350 B2",
+     "licence": "CC BY 4.0, modified",
+     "url": "https://sketchfab.com/3d-models/76cf31c232bf4514ab1794d28a2b0ee1"
+    },
+    {
+     "what": "Cessna 208 body sections",
+     "author": "helijah, CaravanW",
+     "licence": "CC BY 4.0, modified",
+     "url": "https://sketchfab.com/3d-models/95BtWuUjjEe0L1C0AVSGfUgBSbP"
+    },
+    {
+     "what": "Twin Otter proportions",
+     "author": "US Army, FM 44-80",
+     "licence": "Public domain",
+     "url": "https://commons.wikimedia.org/wiki/File:De_Havilland_Canada_UV-18A_Twin_Otter_3-view_line_drawing.png"
+    },
+    {
+     "what": "C-130 proportions",
+     "author": "U.S. Air Force",
+     "licence": "Public domain",
+     "url": "https://commons.wikimedia.org/wiki/File:Lockheed_C-130_Hercules_3-view.png"
+    },
+    {
+     "what": "Human base meshes, skins, hair, clothes",
+     "author": "MakeHuman team, Joel Palmius, Data Collection AB, Jonas Hauquier",
+     "licence": "CC0",
+     "url": "https://static.makehumancommunity.org"
+    }
+   ]
+  },
+  {
+   "title": "Boats, vehicles, animals, monuments",
+   "items": [
+    {
+     "what": "Catamaran",
+     "author": "bramkreuger",
+     "licence": "CC BY 4.0, modified",
+     "url": "https://sketchfab.com/3d-models/5706f57b01d94a5ab21608cd768bcc53"
+    },
+    {
+     "what": "Sailboat",
+     "author": "Sergei",
+     "licence": "CC BY 4.0, modified",
+     "url": "https://sketchfab.com/3d-models/76d0b1e24be14d2f9a524bfce3001aeb"
+    },
+    {
+     "what": "Cargo ship",
+     "author": "hungry_drifter",
+     "licence": "CC BY 4.0, modified",
+     "url": "https://sketchfab.com/3d-models/b7c97df584824ca682d26daabf401f87"
+    },
+    {
+     "what": "Container Ship",
+     "author": "LavaWave",
+     "licence": "CC BY 4.0, modified",
+     "url": "https://sketchfab.com/3d-models/4f7cf10593824061bfe2e36ffd823cde"
+    },
+    {
+     "what": "Cruise Ship",
+     "author": "farhad.Guli",
+     "licence": "CC BY 4.0, modified",
+     "url": "https://sketchfab.com/3d-models/bb782326932e4c179e34f3d6c8e36b86"
+    },
+    {
+     "what": "Small Yacht",
+     "author": "Miguelangelo Rosario",
+     "licence": "CC BY 4.0, modified",
+     "url": "https://sketchfab.com/3d-models/09a9fc4a0061464fba1bc3ba76848869"
+    },
+    {
+     "what": "Patrol Speed Boat",
+     "author": "bartolt",
+     "licence": "CC BY 4.0, modified",
+     "url": "https://sketchfab.com/3d-models/0177025d02f44def9b252a36d5fd70f8"
+    },
+    {
+     "what": "JetSki Kawasaki SX-R",
+     "author": "MarlenaBeyer",
+     "licence": "CC BY 4.0, modified",
+     "url": "https://sketchfab.com/3d-models/6d16d108a53d4e4e893f7aff0b1fb822"
+    },
+    {
+     "what": "Yacht",
+     "author": "Sergei",
+     "licence": "CC BY 4.0, modified",
+     "url": "https://sketchfab.com/3d-models/0dd451f295d049cea20c17d3ffa87ee3"
+    },
+    {
+     "what": "Generic passenger car pack",
+     "author": "Comrade1280",
+     "licence": "CC BY 4.0, modified",
+     "url": "https://sketchfab.com/3d-models/20f9af9b8a404d5cb022ac6fe87f21f5"
+    },
+    {
+     "what": "Urban '10 - Low poly model",
+     "author": "Daniel Zhabotinsky",
+     "licence": "CC BY 4.0, modified",
+     "url": "https://sketchfab.com/3d-models/2866efdfa943484391ef8313768e074d"
+    },
+    {
+     "what": "Kiri '10 - Low poly model",
+     "author": "Daniel Zhabotinsky",
+     "licence": "CC BY 4.0, modified",
+     "url": "https://sketchfab.com/3d-models/7fd6e15785fa4aa9bfd6e31eb7c97ba6"
+    },
+    {
+     "what": "LCT 3000 '07- Low poly model",
+     "author": "Daniel Zhabotinsky",
+     "licence": "CC BY 4.0, modified",
+     "url": "https://sketchfab.com/3d-models/3be03b6a43aa41898c9ca806b8787052"
+    },
+    {
+     "what": "Semi Truck",
+     "author": "rio3dstudios",
+     "licence": "CC BY 4.0, modified",
+     "url": "https://sketchfab.com/3d-models/3297f0944c624cdf98a80af047cd44b3"
+    },
+    {
+     "what": "Cable Car",
+     "author": "ugarychev",
+     "licence": "CC BY 4.0, modified",
+     "url": "https://sketchfab.com/3d-models/1621ec805f3b460faf50cd61f7bcb98f"
+    },
+    {
+     "what": "Dog",
+     "author": "Yury Misiyuk",
+     "licence": "CC BY 4.0, modified",
+     "url": "https://sketchfab.com/3d-models/a89b49b3d9c647a8805d8d5287f47f48"
+    },
+    {
+     "what": "Horse textured (low poly)",
+     "author": "Léonard_Doye / Leoskateman",
+     "licence": "CC BY-SA 4.0, modified",
+     "url": "https://sketchfab.com/3d-models/34d4e9d8837549199658133c36643bf0",
+     "note": "Our changed version is offered under the same licence"
+    },
+    {
+     "what": "camel",
+     "author": "omarme37",
+     "licence": "CC BY 4.0, modified",
+     "url": "https://sketchfab.com/3d-models/44ef2ea4b50a49e395e5e3ebbdc99f98"
+    },
+    {
+     "what": "American Bison",
+     "author": "Damco",
+     "licence": "CC BY 4.0, modified",
+     "url": "https://sketchfab.com/3d-models/88fbc7cb875444669bd45ac3597bc579"
+    },
+    {
+     "what": "Cow",
+     "author": "Josué Boisvert",
+     "licence": "CC BY 4.0, modified",
+     "url": "https://sketchfab.com/3d-models/99d333e3b4e4470a8d7d38436489c001"
+    },
+    {
+     "what": "Seagull",
+     "author": "Dayvable",
+     "licence": "CC BY 4.0, modified",
+     "url": "https://sketchfab.com/3d-models/dc42ffc81c86480e9e7f7752fa134174"
+    },
+    {
+     "what": "Picnic Tables",
+     "author": "Caboose3d",
+     "licence": "CC BY 4.0, modified",
+     "url": "https://sketchfab.com/3d-models/c962b28e2612421b9392d3ee403b9309"
+    },
+    {
+     "what": "White outdoor Umbrella",
+     "author": "Ngo.Phuoc.Truong",
+     "licence": "CC BY 4.0, modified",
+     "url": "https://sketchfab.com/3d-models/d6c9705a4f8e421ea473196ab9910088"
+    },
+    {
+     "what": "Club '90 - Low Poly model",
+     "author": "Daniel Zhabotinsky",
+     "licence": "CC BY 4.0, modified",
+     "url": "https://sketchfab.com/3d-models/5c3f4d1c558746808711eb84ec4b5731"
+    },
+    {
+     "what": "Coolers",
+     "author": "Caboose3d",
+     "licence": "CC BY 4.0, modified",
+     "url": "https://sketchfab.com/3d-models/bcda7ff91d73417f9ec43aa6849f7a64"
+    },
+    {
+     "what": "Crystal Palace Sphinx",
+     "author": "artfletch",
+     "licence": "CC BY 4.0, modified",
+     "url": "https://sketchfab.com/3d-models/crystal-palace-sphinx-d8993c32fab9429ab76a0ece0c16d3ed"
+    }
+   ]
+  },
+  {
+   "title": "Music, sound and voice",
+   "items": [
+    {
+     "what": "“Golden Hour” by Scott Buckley, released under CC-BY 4.0. www.scottbuckley.com.au (cut, re-equalised, combined with new parts)",
+     "author": "Scott Buckley",
+     "licence": "CC BY 4.0, modified",
+     "url": "https://www.scottbuckley.com.au/library/golden-hour/"
+    },
+    {
+     "what": "“Wayfarer” by Scott Buckley, released under CC-BY 4.0. www.scottbuckley.com.au (cut, re-equalised, combined with new parts)",
+     "author": "Scott Buckley",
+     "licence": "CC BY 4.0, modified",
+     "url": "https://www.scottbuckley.com.au/library/wayfarer/"
+    },
+    {
+     "what": "“Patagonia” by Scott Buckley, released under CC-BY 4.0. www.scottbuckley.com.au (cut, re-equalised, combined with new parts)",
+     "author": "Scott Buckley",
+     "licence": "CC BY 4.0, modified",
+     "url": "https://www.scottbuckley.com.au/library/patagonia/"
+    },
+    {
+     "what": "“Amberlight” by Scott Buckley, released under CC-BY 4.0. www.scottbuckley.com.au (cut, re-equalised, combined with new parts)",
+     "author": "Scott Buckley",
+     "licence": "CC BY 4.0, modified",
+     "url": "https://www.scottbuckley.com.au/library/amberlight/"
+    },
+    {
+     "what": "“Ascension” by Scott Buckley, released under CC-BY 4.0. www.scottbuckley.com.au (cut, re-equalised, combined with new parts)",
+     "author": "Scott Buckley",
+     "licence": "CC BY 4.0, modified",
+     "url": "https://www.scottbuckley.com.au/library/ascension/"
+    },
+    {
+     "what": "“Last and First Light” by Scott Buckley, released under CC-BY 4.0. www.scottbuckley.com.au (cut, re-equalised, combined with new parts)",
+     "author": "Scott Buckley",
+     "licence": "CC BY 4.0, modified",
+     "url": "https://www.scottbuckley.com.au/library/last-and-first-light/"
+    },
+    {
+     "what": "“Uprising” by Scott Buckley, released under CC-BY 4.0. www.scottbuckley.com.au (cut, re-equalised, combined with new parts)",
+     "author": "Scott Buckley",
+     "licence": "CC BY 4.0, modified",
+     "url": "https://www.scottbuckley.com.au/library/uprising/"
+    },
+    {
+     "what": "“Memories Of Stone” by Scott Buckley, released under CC-BY 4.0. www.scottbuckley.com.au (cut, re-equalised, combined with new parts)",
+     "author": "Scott Buckley",
+     "licence": "CC BY 4.0, modified",
+     "url": "https://www.scottbuckley.com.au/library/memories-of-stone/"
+    },
+    {
+     "what": "“Cirrus” by Scott Buckley, released under CC-BY 4.0. www.scottbuckley.com.au (cut, re-equalised, combined with new parts)",
+     "author": "Scott Buckley",
+     "licence": "CC BY 4.0, modified",
+     "url": "https://www.scottbuckley.com.au/library/cirrus/"
+    },
+    {
+     "what": "Camels at Pushkar rec. by Sebcatlitter",
+     "author": "ingridhoffmann (radio aporee)",
+     "licence": "CC BY-SA 3.0, modified",
+     "url": "https://archive.org/details/aporee_867_1275",
+     "note": "Our changed version is offered under the same licence"
+    },
+    {
+     "what": "Swiss Cowbells",
+     "author": "Rom Goss (radio aporee)",
+     "licence": "Public Domain Mark 1.0",
+     "url": "https://archive.org/details/aporee_33022_37941"
+    },
+    {
+     "what": "ANMLDog Distant dogs barking; growling; whimpering",
+     "author": "USC School of Cinematic Arts, Sound Effects Library",
+     "licence": "CC0 1.0",
+     "url": "https://archive.org/details/SSE_Library_ANIMALS"
+    },
+    {
+     "what": "Castle Flag",
+     "author": "Carlos Santos (radio aporee)",
+     "licence": "Public Domain Mark 1.0",
+     "url": "https://archive.org/details/aporee_44864_50982"
+    },
+    {
+     "what": "CRWDCheer Outdoor crowd reactions; cheering; very happy",
+     "author": "USC School of Cinematic Arts, Sound Effects Library",
+     "licence": "CC0 1.0",
+     "url": "https://archive.org/details/SSE_Library_CROWDS"
+    },
+    {
+     "what": "CRWDCheer Small group men cheering; encouraging",
+     "author": "USC School of Cinematic Arts, Sound Effects Library",
+     "licence": "CC0 1.0",
+     "url": "https://archive.org/details/SSE_Library_CROWDS"
+    },
+    {
+     "what": "DXB Jumeira Beach 6AM",
+     "author": "stephen.s191993 (radio aporee)",
+     "licence": "Public Domain Mark 1.0",
+     "url": "https://archive.org/details/aporee_13023_15251"
+    },
+    {
+     "what": "G05-15 2 Engine Prop Interior",
+     "author": "USC School of Cinematic Arts, Sound Effects Library",
+     "licence": "CC0 1.0",
+     "url": "https://archive.org/details/GOLD_TAPE_05_06_Aircraft-2_Engine_Props"
+    },
+    {
+     "what": "29 4 Engine Prop Int Ambience",
+     "author": "USC School of Cinematic Arts, Sound Effects Library",
+     "licence": "CC0 1.0",
+     "url": "https://archive.org/details/GOLD_TAPE_07_Aircraft-4_Engine_Props"
+    },
+    {
+     "what": "Camel Grunt",
+     "author": "USC School of Cinematic Arts, Sound Effects Library",
+     "licence": "CC0 1.0",
+     "url": "https://archive.org/details/GOLD_TAPE_12_Animals"
+    },
+    {
+     "what": "Cows Mooing",
+     "author": "USC School of Cinematic Arts, Sound Effects Library",
+     "licence": "CC0 1.0",
+     "url": "https://archive.org/details/GOLD_TAPE_12_Animals"
+    },
+    {
+     "what": "Egyptian Street",
+     "author": "USC School of Cinematic Arts, Sound Effects Library",
+     "licence": "CC0 1.0",
+     "url": "https://archive.org/details/GOLD_TAPE_16_17_18_Ambience"
+    },
+    {
+     "what": "Highway Traffic",
+     "author": "USC School of Cinematic Arts, Sound Effects Library",
+     "licence": "CC0 1.0",
+     "url": "https://archive.org/details/GOLD_TAPE_16_17_18_Ambience"
+    },
+    {
+     "what": "Seagull Chatter",
+     "author": "USC School of Cinematic Arts, Sound Effects Library",
+     "licence": "CC0 1.0",
+     "url": "https://archive.org/details/GOLD_TAPE_21_Birds"
+    },
+    {
+     "what": "Metal Rattling Door",
+     "author": "USC School of Cinematic Arts, Sound Effects Library",
+     "licence": "CC0 1.0",
+     "url": "https://archive.org/details/GOLD_TAPE_31_Doors"
+    },
+    {
+     "what": "Rumbling Door",
+     "author": "USC School of Cinematic Arts, Sound Effects Library",
+     "licence": "CC0 1.0",
+     "url": "https://archive.org/details/GOLD_TAPE_31_Doors"
+    },
+    {
+     "what": "Very Heavy Metal Sliding Door",
+     "author": "USC School of Cinematic Arts, Sound Effects Library",
+     "licence": "CC0 1.0",
+     "url": "https://archive.org/details/GOLD_TAPE_31_Doors"
+    },
+    {
+     "what": "Helicopter Steady Engine-Int of Ext",
+     "author": "USC School of Cinematic Arts, Sound Effects Library",
+     "licence": "CC0 1.0",
+     "url": "https://archive.org/details/GOLD_TAPE_36_Helicopters"
+    },
+    {
+     "what": "Helicopter Constant Interior.",
+     "author": "USC School of Cinematic Arts, Sound Effects Library",
+     "licence": "CC0 1.0",
+     "url": "https://archive.org/details/GOLD_TAPE_36_Helicopters"
+    },
+    {
+     "what": "Helicopter In and Away",
+     "author": "USC School of Cinematic Arts, Sound Effects Library",
+     "licence": "CC0 1.0",
+     "url": "https://archive.org/details/GOLD_TAPE_36_Helicopters"
+    },
+    {
+     "what": "Helicopter Constant Hover",
+     "author": "USC School of Cinematic Arts, Sound Effects Library",
+     "licence": "CC0 1.0",
+     "url": "https://archive.org/details/GOLD_TAPE_36_Helicopters"
+    },
+    {
+     "what": "Perfect Horse Whinny",
+     "author": "USC School of Cinematic Arts, Sound Effects Library",
+     "licence": "CC0 1.0",
+     "url": "https://archive.org/details/GOLD_TAPE_38_Horses"
+    },
+    {
+     "what": "Four Horse Snorts",
+     "author": "USC School of Cinematic Arts, Sound Effects Library",
+     "licence": "CC0 1.0",
+     "url": "https://archive.org/details/GOLD_TAPE_38_Horses"
+    },
+    {
+     "what": "Parachute Swish Snap",
+     "author": "USC School of Cinematic Arts, Sound Effects Library",
+     "licence": "CC0 1.0",
+     "url": "https://archive.org/details/GOLD_TAPE_39_Miscellaneous"
+    },
+    {
+     "what": "River or Rapids or Waterfall",
+     "author": "USC School of Cinematic Arts, Sound Effects Library",
+     "licence": "CC0 1.0",
+     "url": "https://archive.org/details/GOLD_TAPE_53_54_Water"
+    },
+    {
+     "what": "Steady Wind",
+     "author": "USC School of Cinematic Arts, Sound Effects Library",
+     "licence": "CC0 1.0",
+     "url": "https://archive.org/details/GOLD_TAPE_55_56_Weather-Wind"
+    },
+    {
+     "what": "Dry Wind Gusts",
+     "author": "USC School of Cinematic Arts, Sound Effects Library",
+     "licence": "CC0 1.0",
+     "url": "https://archive.org/details/GOLD_TAPE_55_56_Weather-Wind"
+    },
+    {
+     "what": "White Noise Wind",
+     "author": "USC School of Cinematic Arts, Sound Effects Library",
+     "licence": "CC0 1.0",
+     "url": "https://archive.org/details/GOLD_TAPE_55_56_Weather-Wind"
+    },
+    {
+     "what": "Steady Blowing Wind",
+     "author": "USC School of Cinematic Arts, Sound Effects Library",
+     "licence": "CC0 1.0",
+     "url": "https://archive.org/details/GOLD_TAPE_55_56_Weather-Wind"
+    },
+    {
+     "what": "Morning",
+     "author": "matherinep (radio aporee)",
+     "licence": "Public Domain Mark 1.0",
+     "url": "https://archive.org/details/aporee_43628_49678"
+    },
+    {
+     "what": "HMNHart Human heartbeat",
+     "author": "USC School of Cinematic Arts, Sound Effects Library",
+     "licence": "CC0 1.0",
+     "url": "https://archive.org/details/SSE_Library_HUMAN"
+    },
+    {
+     "what": "Ravens",
+     "author": "Matt Rogalsky (radio aporee)",
+     "licence": "Public Domain Mark 1.0",
+     "url": "https://archive.org/details/aporee_32986_37899"
+    },
+    {
+     "what": "MOVECrwd Outdoor male crowd walking on dirt and talking",
+     "author": "USC School of Cinematic Arts, Sound Effects Library",
+     "licence": "CC0 1.0",
+     "url": "https://archive.org/details/SSE_Library_MOVEMENT"
+    },
+    {
+     "what": "Crickets on Owen's River Bank",
+     "author": "dlee (radio aporee)",
+     "licence": "Public Domain Mark 1.0",
+     "url": "https://archive.org/details/aporee_58249_66809"
+    },
+    {
+     "what": "Inside a Cockpit",
+     "author": "USC School of Cinematic Arts, Sound Effects Library",
+     "licence": "CC0 1.0",
+     "url": "https://archive.org/details/Red_Library_Aircraft_Misc"
+    },
+    {
+     "what": "Airplane from Within",
+     "author": "USC School of Cinematic Arts, Sound Effects Library",
+     "licence": "CC0 1.0",
+     "url": "https://archive.org/details/Red_Library_Aircraft_Misc"
+    },
+    {
+     "what": "Seagulls at Beach",
+     "author": "USC School of Cinematic Arts, Sound Effects Library",
+     "licence": "CC0 1.0",
+     "url": "https://archive.org/details/Red_Library_Animals_Birds"
+    },
+    {
+     "what": "Speed Boat",
+     "author": "USC School of Cinematic Arts, Sound Effects Library",
+     "licence": "CC0 1.0",
+     "url": "https://archive.org/details/Red_Library_Boats"
+    },
+    {
+     "what": "Medium Boat Motor",
+     "author": "USC School of Cinematic Arts, Sound Effects Library",
+     "licence": "CC0 1.0",
+     "url": "https://archive.org/details/Red_Library_Boats"
+    },
+    {
+     "what": "Applause and Cheers",
+     "author": "USC School of Cinematic Arts, Sound Effects Library",
+     "licence": "CC0 1.0",
+     "url": "https://archive.org/details/Red_Library_Crowds_Applause"
+    },
+    {
+     "what": "Chair with Metal Wheels",
+     "author": "USC School of Cinematic Arts, Sound Effects Library",
+     "licence": "CC0 1.0",
+     "url": "https://archive.org/details/Red_Library_Foley_Props_1"
+    },
+    {
+     "what": "Struggle in Dirt",
+     "author": "USC School of Cinematic Arts, Sound Effects Library",
+     "licence": "CC0 1.0",
+     "url": "https://archive.org/details/Red_Library_Foley_Props_1"
+    },
+    {
+     "what": "Sliding Steps on Gravel",
+     "author": "USC School of Cinematic Arts, Sound Effects Library",
+     "licence": "CC0 1.0",
+     "url": "https://archive.org/details/Red_Library_Footsteps_1"
+    },
+    {
+     "what": "Running On Gravel",
+     "author": "USC School of Cinematic Arts, Sound Effects Library",
+     "licence": "CC0 1.0",
+     "url": "https://archive.org/details/Red_Library_Footsteps_1"
+    },
+    {
+     "what": "Footsteps in Deep Snow",
+     "author": "USC School of Cinematic Arts, Sound Effects Library",
+     "licence": "CC0 1.0",
+     "url": "https://archive.org/details/Red_Library_Footsteps_2"
+    },
+    {
+     "what": "Footsteps in Snow or Outdoor Terrain",
+     "author": "USC School of Cinematic Arts, Sound Effects Library",
+     "licence": "CC0 1.0",
+     "url": "https://archive.org/details/Red_Library_Footsteps_2"
+    },
+    {
+     "what": "Footsteps on Metal Staircase",
+     "author": "USC School of Cinematic Arts, Sound Effects Library",
+     "licence": "CC0 1.0",
+     "url": "https://archive.org/details/Red_Library_Footsteps_2"
+    },
+    {
+     "what": "Walking on Gravel",
+     "author": "USC School of Cinematic Arts, Sound Effects Library",
+     "licence": "CC0 1.0",
+     "url": "https://archive.org/details/Red_Library_Footsteps_3"
+    },
+    {
+     "what": "Walking Outside",
+     "author": "USC School of Cinematic Arts, Sound Effects Library",
+     "licence": "CC0 1.0",
+     "url": "https://archive.org/details/Red_Library_Footsteps_3"
+    },
+    {
+     "what": "Running on Dirt",
+     "author": "USC School of Cinematic Arts, Sound Effects Library",
+     "licence": "CC0 1.0",
+     "url": "https://archive.org/details/Red_Library_Footsteps_3"
+    },
+    {
+     "what": "Small Horse Whinnies",
+     "author": "USC School of Cinematic Arts, Sound Effects Library",
+     "licence": "CC0 1.0",
+     "url": "https://archive.org/details/Red_Library_Animals_Horses_1"
+    },
+    {
+     "what": "Bridle and Leather Foley",
+     "author": "USC School of Cinematic Arts, Sound Effects Library",
+     "licence": "CC0 1.0",
+     "url": "https://archive.org/details/Red_Library_Foley_Props_1"
+    },
+    {
+     "what": "Horse on Sand or Dirt",
+     "author": "USC School of Cinematic Arts, Sound Effects Library",
+     "licence": "CC0 1.0",
+     "url": "https://archive.org/details/Red_Library_Animals_Horses_1"
+    },
+    {
+     "what": "Heavy Clothing Movement in Room",
+     "author": "USC School of Cinematic Arts, Sound Effects Library",
+     "licence": "CC0 1.0",
+     "url": "https://archive.org/details/Red_Library_Foley_Props_2"
+    },
+    {
+     "what": "Much Movement in Dirt",
+     "author": "USC School of Cinematic Arts, Sound Effects Library",
+     "licence": "CC0 1.0",
+     "url": "https://archive.org/details/Red_Library_Foley_Props_2"
+    },
+    {
+     "what": "Jumping Into Water",
+     "author": "USC School of Cinematic Arts, Sound Effects Library",
+     "licence": "CC0 1.0",
+     "url": "https://archive.org/details/Red_Library_Water_2"
+    },
+    {
+     "what": "Tent or Tarp Whoosh",
+     "author": "USC School of Cinematic Arts, Sound Effects Library",
+     "licence": "CC0 1.0",
+     "url": "https://archive.org/details/Red_Library_Foley_Props_3"
+    },
+    {
+     "what": "Foley Cow Bell",
+     "author": "USC School of Cinematic Arts, Sound Effects Library",
+     "licence": "CC0 1.0",
+     "url": "https://archive.org/details/Red_Library_Bells_Horns_Whistles"
+    },
+    {
+     "what": "Shaking Heavy Cloth",
+     "author": "USC School of Cinematic Arts, Sound Effects Library",
+     "licence": "CC0 1.0",
+     "url": "https://archive.org/details/Red_Library_Foley_Props_3"
+    },
+    {
+     "what": "Foley Saddle Leather and Chains",
+     "author": "USC School of Cinematic Arts, Sound Effects Library",
+     "licence": "CC0 1.0",
+     "url": "https://archive.org/details/Red_Library_Foley_Props_4"
+    },
+    {
+     "what": "Heavy Cloth Fluttering or Torch",
+     "author": "USC School of Cinematic Arts, Sound Effects Library",
+     "licence": "CC0 1.0",
+     "url": "https://archive.org/details/Red_Library_Foley_Props_5"
+    },
+    {
+     "what": "Church Bell Chimes",
+     "author": "USC School of Cinematic Arts, Sound Effects Library",
+     "licence": "CC0 1.0",
+     "url": "https://archive.org/details/Red_Library_Bells_Horns_Whistles"
+    },
+    {
+     "what": "Rokiškis, Lithuania, flags in wind",
+     "author": "alas23/sala (radio aporee)",
+     "licence": "Public Domain Mark 1.0",
+     "url": "https://archive.org/details/aporee_47581_54061"
+    },
+    {
+     "what": "cowbells in the clouds",
+     "author": "Dirk-Jan Hanegraaff (radio aporee)",
+     "licence": "CC BY-SA 3.0, modified",
+     "url": "https://archive.org/details/aporee_8699_10520",
+     "note": "Our changed version is offered under the same licence"
+    },
+    {
+     "what": "WATRFlow River rapids",
+     "author": "USC School of Cinematic Arts, Sound Effects Library",
+     "licence": "CC0 1.0",
+     "url": "https://archive.org/details/SSE_Library_WATER"
+    },
+    {
+     "what": "WINDDsgn Blizzard wind cold; canvas wind machine",
+     "author": "USC School of Cinematic Arts, Sound Effects Library",
+     "licence": "CC0 1.0",
+     "url": "https://archive.org/details/SSE_Library_WIND"
+    },
+    {
+     "what": "WIND Cold Arctic wind",
+     "author": "USC School of Cinematic Arts, Sound Effects Library",
+     "licence": "CC0 1.0",
+     "url": "https://archive.org/details/SSE_Library_WIND"
+    },
+    {
+     "what": "WIND Gusty desert wind",
+     "author": "USC School of Cinematic Arts, Sound Effects Library",
+     "licence": "CC0 1.0",
+     "url": "https://archive.org/details/SSE_Library_WIND"
+    },
+    {
+     "what": "talat harb, cairo, massive jam",
+     "author": "claudio curciotti (radio aporee)",
+     "licence": "CC BY-SA 3.0, modified",
+     "url": "https://archive.org/details/aporee_9021_10870",
+     "note": "Our changed version is offered under the same licence"
+    },
+    {
+     "what": "Desert Wind",
+     "author": "andrea (radio aporee)",
+     "licence": "Public Domain Mark 1.0",
+     "url": "https://archive.org/details/aporee_44293_50371"
+    },
+    {
+     "what": "JATO takeoff from snow, Hercules,109th Airlift Wing",
+     "author": "USAF employee, U.S. Air Force",
+     "licence": "Public domain",
+     "url": "https://commons.wikimedia.org/wiki/File:JATO_takeoff_from_snow,_Hercules,109th_Airlift_Wing.ogv"
+    },
+    {
+     "what": "Versilian Community Sample Library: Anvil, Bass Drum 2, Bowed, Cowbells, Darbuka, Finger, Frame Drum, Gong 1, Hand Bells, Nepalese, Mallet, Non-Vibrato, Slow, Suspended Cymbal 1, Tambourine 1, Tubular Bells 1",
+     "author": "Versilian Studios",
+     "licence": "CC0 1.0",
+     "url": "https://github.com/sgossner/VCSL"
+    },
+    {
+     "what": "VSCO 2: Community Edition: Rolls, Timpani, hand, mallet, sus, susVib, susvib",
+     "author": "Versilian Studios",
+     "licence": "CC0 1.0",
+     "url": "https://github.com/sgossner/VSCO-2-CE"
+    },
+    {
+     "what": "Voices synthesised with Kokoro-82M",
+     "author": "hexgrad (model), thewh1teagle (kokoro-onnx, MIT)",
+     "licence": "Apache 2.0",
+     "url": "https://huggingface.co/hexgrad/Kokoro-82M"
+    }
+   ]
+  },
+  {
+   "title": "Materials and type",
+   "items": [
+    {
+     "what": "Ground, bark and leaf photo textures",
+     "author": "Poly Haven",
+     "licence": "CC0",
+     "url": "https://polyhaven.com"
+    },
+    {
+     "what": "Jost",
+     "author": "Owen Earl, indestructible type",
+     "licence": "SIL OFL 1.1",
+     "url": "https://github.com/indestructible-type/Jost"
+    },
+    {
+     "what": "B612",
+     "author": "The B612 Project Authors, for Airbus",
+     "licence": "SIL OFL 1.1",
+     "url": "https://github.com/polarsys/b612"
+    }
+   ]
+  }
+ ]
+}

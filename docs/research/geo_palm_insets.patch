@@ -1,0 +1,82 @@
+--- src/engine/sitepack.ts	2026-12-22 06:41:43
++++ .cache/inset_test/src/engine/sitepack.ts	2026-12-22 07:22:20
+@@ -8,7 +8,7 @@
+   /** codec 2: gradient-predicted, zigzag, low and high bytes in separate planes (written by tools/publish.py); otherwise row deltas */ height: { src: string; res: number; min: number; max: number; codec?: number };
+   aux: { src: string; res: number };
+ }
+-export interface PackJSON { version: number; site: string; origin: { lat: number; lon: number; alt: number }; levels: PackLevel[]; imagerySun?: { az: number; el: number }; attribution: string[] }
++export interface PackJSON { version: number; site: string; origin: { lat: number; lon: number; alt: number }; levels: PackLevel[]; /** finer colour tiles away from the target (at most 4, overlapping by 128 m); drawn over the clipmap levels */ insets?: { src: string; cx: number; cz: number; half: number }[]; imagerySun?: { az: number; el: number }; attribution: string[] }
+ 
+ async function fitTo(img: ImageBitmap, n: number): Promise<ImageBitmap> {
+   if (img.width === n) return img; const b = await createImageBitmap(img, { resizeWidth: n, resizeHeight: n, resizeQuality: 'high', colorSpaceConversion: 'none', premultiplyAlpha: 'none' }); img.close(); return b;
+@@ -22,6 +22,7 @@
+     this.half0 = json.levels[0].half; this.n = json.levels.length; this.heightRes = json.levels[0].height.res; const lean = gpu.has.bc ? 4096 : 2048; /* phones have no BC formats: raw texels at full size would take a gigabyte */ this.colorRes = Math.min(lean, json.levels[0].color.res); this.maskRes = Math.min(lean / 2, json.levels[0].aux.res);
+   }
+   get attribution() { return this.json.attribution; }
++  /** Phones and tablets without BC formats skip them. */ get insets() { return this.gpu.has.bc ? (this.json.insets ?? []).slice(0, 4) : []; }
+ 
+   static async load(gpu: GPU, tex: TextureTools, base: string, onProgress: (f: number, label: string) => void = () => {}): Promise<SitePack> {
+     const json = await loadJSON<PackJSON>(`${base}/pack.json`); for (const l of json.levels) l.color.src ??= (l.color as { fallback?: string }).fallback!; // packs from before 22 December still name a tile server; its pictures are never used
+@@ -30,8 +31,8 @@
+     const ro = GPUTextureUsage.TEXTURE_BINDING | GPUTextureUsage.COPY_DST;
+     p.heightTex = texture(gpu, 'heights', p.heightRes, p.heightRes, gpu.has.f32filter ? 'r32float' : 'r16float', { layers: n, usage: ro });
+     p.auxTex = texture(gpu, 'aux', p.maskRes, p.maskRes, bc ? 'bc7-rgba-unorm' : 'rgba8unorm', { layers: n, mips: Math.log2(p.maskRes) - 1, usage: ro });
+-    p.colorTex = texture(gpu, 'imagery', p.colorRes, p.colorRes, bc ? 'bc7-rgba-unorm-srgb' : 'rgba8unorm-srgb', { layers: n, mips: Math.log2(p.colorRes) - 1, usage: ro });
+-    const weight = { h: 1, a: 1, c: 4 }; const total = n * (weight.h + weight.a + weight.c); let done = 0;
++    p.colorTex = texture(gpu, 'imagery', p.colorRes, p.colorRes, bc ? 'bc7-rgba-unorm-srgb' : 'rgba8unorm-srgb', { layers: n + p.insets.length, mips: Math.log2(p.colorRes) - 1, usage: ro });
++    const weight = { h: 1, a: 1, c: 4 }; const total = n * (weight.h + weight.a + weight.c) + p.insets.length * weight.c; let done = 0;
+     const tick = (w: number, s: string) => { done += w; onProgress(done / total, s); };
+     const jobs: (() => Promise<void>)[] = [];
+     for (let l = 0; l < n; l++) {
+@@ -39,6 +40,7 @@
+       jobs.push(async () => { await p.loadAux(l); tick(weight.a, 'Terrain'); });
+       jobs.push(async () => { await p.loadColor(l); tick(weight.c, 'Satellite imagery'); });
+     }
++    p.insets.forEach((q, k) => jobs.push(async () => { const img = await fitTo(await loadBitmap(`${base}/${q.src}`), p.colorRes); p.put(img, p.colorTex, n + k, true); img.close(); tick(weight.c, 'Satellite imagery'); }));
+     let i = 0; const run = async () => { while (i < jobs.length) await jobs[i++](); };
+     await Promise.all([run(), run(), run()]);
+     return p;
+--- src/render/terrain/index.ts	2026-12-22 05:37:55
++++ .cache/inset_test/src/render/terrain/index.ts	2026-12-22 07:22:20
+@@ -18,6 +18,7 @@
+   shadowTint: 'vec3f', shadowLift: 'f32', // how to undo shadows baked into the imagery
+   wall: 'vec3f', wallMix: 'f32', macroK: 'f32', cover: 'f32', spare1: 'f32', spare2: 'f32', sand: 'vec3f', sandMix: 'f32', // bare rock of faces too steep for the top-down imagery to show
+   waveAmp: 'f32', waveDir: 'f32', pavedLayer: 'f32', cliffLayer: 'f32',
++  in0: 'vec4f', in1: 'vec4f', in2: 'vec4f', in3: 'vec4f', // finer colour tiles: centre x, z, half size (0 = none), array layer
+ });
+ export interface TerrainLook { sea?: number; deep: V3; turbidity: number; rockTint: V3; strata: number; shadowTint: V3; shadowLift: number; waves: number; detail: number; cliffLayer: number; wall: V3; wallMix: number; /** strength of the distance-scaled rock relief on slopes */ macro: number; /** detail layer for built surfaces: 8 asphalt, 4 packed dirt and stones */ pavedLayer: number; /** height (m) of the low plants the photograph shows as dark dots; they get a sunlit side and a shadow far beyond the reach of the 3D plants. 0 = off */ cover: number; /** contrast of those dots relative to the canyon's */ coverGain: number; /** mean colour (linear) of bare desert ground and how far patchy colours in the photograph are pulled toward it */ sand: V3; sandMix: number }
+ const LOOK: Record<string, Partial<TerrainLook>> = {
+@@ -95,6 +96,7 @@
+ 
+   update(e: Engine, _f: FrameInfo) {
+     if (!e.pack) return; const c = e.camera, cam = c.pos; const L = this.look;
++    for (let i = 0; i < 4; i++) { const q = e.pack.insets[i]; TerrainUniforms.set((['in0', 'in1', 'in2', 'in3'] as const)[i], q ? [q.cx, q.cz, q.half, e.pack.n + i] : [0, 0, 0, 0]); }
+     TerrainUniforms.set('sea', L.sea ?? -1e5).set('range', this.K).set('detail', L.detail).set('deep', L.deep).set('turbidity', L.turbidity).set('rockTint', L.rockTint).set('strata', L.strata).set('shadowTint', L.shadowTint).set('shadowLift', L.shadowLift).set('waveAmp', L.waves).set('waveDir', Math.atan2(e.site.wind[0] ? -Math.cos(((e.site.wind[0].from + 180) * Math.PI) / 180) : 0, e.site.wind[0] ? Math.sin(((e.site.wind[0].from + 180) * Math.PI) / 180) : 1)).set('pavedLayer', L.pavedLayer).set('wall', L.wall).set('wallMix', L.wallMix).set('macroK', L.macro).set('cover', this.coverDue ? 0 : L.cover).set('sand', L.sand.map((v) => v / (0.2126 * L.sand[0] + 0.7152 * L.sand[1] + 0.0722 * L.sand[2])) as V3).set('sandMix', L.sandMix).set('cliffLayer', L.cliffLayer);
+     e.gpu.queue.writeBuffer(this.u, 0, TerrainUniforms.data);
+     // frustum side planes in camera-relative space (normals point inside)
+--- src/render/terrain/shader.ts	2026-12-22 07:18:30
++++ .cache/inset_test/src/render/terrain/shader.ts	2026-12-22 07:22:20
+@@ -109,12 +109,22 @@
+   return Tri(a, nn, r, ao);
+ }
+ 
++/** Finer colour tiles lie over the clipmap; neighbours cross-fade over their 128 m overlap, the outer rim fades into the level below. */
++fn insets(base: vec3f, w: vec2f, dx: vec2f, dy: vec2f) -> vec3f {
++  var c = vec3f(0.0); var a = 0.0; let T = array<vec4f, 4>(TU.in0, TU.in1, TU.in2, TU.in3);
++  for (var k = 0; k < 4; k++) {
++    let q = T[k]; let d = q.z - max(abs(w.x - q.x), abs(w.y - q.y)); if (d <= 0.0) { continue; }
++    let g = smoothstep(4.0, 124.0, d); let e = 2.0 * q.z; c += textureSampleGrad(colorTex, sLinear, (w - q.xy) / e + 0.5, i32(q.w), dx * 0.6 / e, dy * 0.6 / e).rgb * g; a += g;
++  }
++  return mix(base, c / max(a, 1e-3), clamp(a, 0.0, 1.0));
++}
++
+ @fragment fn fs(i: V) -> GBufOut {
+   let w = F.camPos.xz + i.rel.xz; let crel = curve(i.rel); let dist = length(crel); let Vv = -crel / dist; let bn = ign(i.pos.xy); let bn2 = blueNoise(i.pos.xy);
+   let dx = dpdx(i.rel.xz); let dy = dpdy(i.rel.xz); let foot = sqrt(max(dot(dx, dx), dot(dy, dy))); let footMin = sqrt(min(dot(dx, dx), dot(dy, dy)));
+   // stochastic hand-over between clipmap levels: one sample per texture, TAA resolves the blend
+   let cont = contLevel(w); let L = min(floor(cont + bn * 0.999), F.terrainInfo.x - 1.0); let li = i32(L); let ext = 2.0 * F.terrainInfo.y * exp2(L); let uv = w / ext + 0.5;
+-  let sharp = 0.6 / ext; /* 0.75 render scale plus temporal accumulation: pick mips about 0.7 level finer */ let img0 = textureSampleGrad(colorTex, sRepeat, uv, li, dx * sharp, dy * sharp).rgb; let aux = textureSampleGrad(auxTex, sLinear, uv, li, dx / ext, dy / ext); let texA = ext / 2048.0;
++  let sharp = 0.6 / ext; /* 0.75 render scale plus temporal accumulation: pick mips about 0.7 level finer */ let img0 = insets(textureSampleGrad(colorTex, sRepeat, uv, li, dx * sharp, dy * sharp).rgb, w, dx, dy); let aux = textureSampleGrad(auxTex, sLinear, uv, li, dx / ext, dy / ext); let texA = ext / 2048.0;
+   let baked = 1.0 - aux.a; var img = img0 * mix(vec3f(1.0), TU.shadowTint * TU.shadowLift, smoothstep(0.1, 0.9, baked) * (1.0 - smoothstep(0.12, 0.4, luma(img0))));
+   if (TU.sandMix > 0.0) { img = mix(img, luma(img) * TU.sand, TU.sandMix * smoothstep(0.97, 1.12, img.r / max(img.g, 1e-3)) * (1.0 - 0.7 * aux.g)); }
+   let sdf = aux.r - 128.0 / 255.0 - select(0.0, 0.020, TU.sea < -1e4 && L >= 3.0); /* streams thinner than about a texel are drawn by the photograph */ let sdW = clamp(foot / (32.0 * texA), 0.004, 0.3); let water = smoothstep(-sdW, sdW, sdf);

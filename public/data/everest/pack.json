@@ -1,0 +1,218 @@
+{
+ "version": 1,
+ "site": "everest",
+ "origin": {
+  "lat": 27.8113,
+  "lon": 86.7127,
+  "alt": 3746.76
+ },
+ "levels": [
+  {
+   "half": 256.0,
+   "color": {
+    "type": "file",
+    "src": "color_00.webp",
+    "res": 4096
+   },
+   "height": {
+    "src": "height_00.bin",
+    "res": 2048,
+    "min": 3673.1588,
+    "max": 3852.2527
+   },
+   "aux": {
+    "src": "aux_00.webp",
+    "res": 2048
+   }
+  },
+  {
+   "half": 512.0,
+   "color": {
+    "type": "file",
+    "src": "color_01.webp",
+    "res": 4096
+   },
+   "height": {
+    "src": "height_01.bin",
+    "res": 2048,
+    "min": 3499.3167,
+    "max": 3920.4053
+   },
+   "aux": {
+    "src": "aux_01.webp",
+    "res": 2048
+   }
+  },
+  {
+   "half": 1024.0,
+   "color": {
+    "type": "file",
+    "src": "color_02.webp",
+    "res": 4096
+   },
+   "height": {
+    "src": "height_02.bin",
+    "res": 2048,
+    "min": 3114.9788,
+    "max": 3959.3633
+   },
+   "aux": {
+    "src": "aux_02.webp",
+    "res": 2048
+   }
+  },
+  {
+   "half": 2048.0,
+   "color": {
+    "type": "file",
+    "src": "color_03.webp",
+    "res": 4096
+   },
+   "height": {
+    "src": "height_03.bin",
+    "res": 2048,
+    "min": 2920.3535,
+    "max": 4310.0557
+   },
+   "aux": {
+    "src": "aux_03.webp",
+    "res": 2048
+   }
+  },
+  {
+   "half": 4096.0,
+   "color": {
+    "type": "file",
+    "src": "color_04.webp",
+    "res": 4096
+   },
+   "height": {
+    "src": "height_04.bin",
+    "res": 2048,
+    "min": 2767.0771,
+    "max": 5761.7939
+   },
+   "aux": {
+    "src": "aux_04.webp",
+    "res": 2048
+   }
+  },
+  {
+   "half": 8192.0,
+   "color": {
+    "type": "file",
+    "src": "color_05.webp",
+    "res": 4096
+   },
+   "height": {
+    "src": "height_05.bin",
+    "res": 2048,
+    "min": 2582.2031,
+    "max": 6608.0
+   },
+   "aux": {
+    "src": "aux_05.webp",
+    "res": 2048
+   }
+  },
+  {
+   "half": 16384.0,
+   "color": {
+    "type": "file",
+    "src": "color_06.webp",
+    "res": 4096
+   },
+   "height": {
+    "src": "height_06.bin",
+    "res": 2048,
+    "min": 1948.3108,
+    "max": 6958.9937
+   },
+   "aux": {
+    "src": "aux_06.webp",
+    "res": 2048
+   }
+  },
+  {
+   "half": 32768.0,
+   "color": {
+    "type": "file",
+    "src": "color_07.webp",
+    "res": 4096
+   },
+   "height": {
+    "src": "height_07.bin",
+    "res": 2048,
+    "min": 1089.5076,
+    "max": 8849.0
+   },
+   "aux": {
+    "src": "aux_07.webp",
+    "res": 2048
+   }
+  },
+  {
+   "half": 65536.0,
+   "color": {
+    "type": "file",
+    "src": "color_08.webp",
+    "res": 4096
+   },
+   "height": {
+    "src": "height_08.bin",
+    "res": 2048,
+    "min": 261.4308,
+    "max": 8845.3887
+   },
+   "aux": {
+    "src": "aux_08.webp",
+    "res": 2048
+   }
+  },
+  {
+   "half": 131072.0,
+   "color": {
+    "type": "file",
+    "src": "color_09.webp",
+    "res": 4096
+   },
+   "height": {
+    "src": "height_09.bin",
+    "res": 2048,
+    "min": 58.53,
+    "max": 8815.0335
+   },
+   "aux": {
+    "src": "aux_09.webp",
+    "res": 2048
+   }
+  },
+  {
+   "half": 262144.0,
+   "color": {
+    "type": "file",
+    "src": "color_10.webp",
+    "res": 4096
+   },
+   "height": {
+    "src": "height_10.bin",
+    "res": 2048,
+    "min": 22.1118,
+    "max": 8723.3397
+   },
+   "aux": {
+    "src": "aux_10.webp",
+    "res": 2048
+   }
+  }
+ ],
+ "attribution": [
+  "Contains modified Copernicus Sentinel data 2021-2025",
+  "Elevation: Copernicus DEM GLO-30, produced using Copernicus WorldDEM-30 \u00a9 DLR e.V. 2010-2014 and \u00a9 Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA; all rights reserved",
+  "Map data \u00a9 OpenStreetMap contributors (ODbL)"
+ ],
+ "imagerySun": {
+  "az": 161.7,
+  "el": 41.4
+ }
+}

@@ -1,0 +1,216 @@
+{
+ "version": 1,
+ "site": "giza",
+ "origin": {
+  "lat": 29.9727,
+  "lon": 31.1229,
+  "alt": 89.06
+ },
+ "levels": [
+  {
+   "half": 256,
+   "color": {
+    "type": "file",
+    "src": "color_00.webp",
+    "res": 4096
+   },
+   "height": {
+    "src": "height_00.bin",
+    "res": 2048,
+    "min": 67.1487,
+    "max": 103.5889
+   },
+   "aux": {
+    "src": "aux_00.webp",
+    "res": 2048
+   }
+  },
+  {
+   "half": 512,
+   "color": {
+    "type": "file",
+    "src": "color_01.webp",
+    "res": 4096
+   },
+   "height": {
+    "src": "height_01.bin",
+    "res": 2048,
+    "min": 58.2437,
+    "max": 104.9981
+   },
+   "aux": {
+    "src": "aux_01.webp",
+    "res": 2048
+   }
+  },
+  {
+   "half": 1024,
+   "color": {
+    "type": "file",
+    "src": "color_02.webp",
+    "res": 4096
+   },
+   "height": {
+    "src": "height_02.bin",
+    "res": 2048,
+    "min": 27.1333,
+    "max": 104.9965
+   },
+   "aux": {
+    "src": "aux_02.webp",
+    "res": 2048
+   }
+  },
+  {
+   "half": 2048,
+   "color": {
+    "type": "file",
+    "src": "color_03.webp",
+    "res": 4096
+   },
+   "height": {
+    "src": "height_03.bin",
+    "res": 2048,
+    "min": 14.321,
+    "max": 107.2019
+   },
+   "aux": {
+    "src": "aux_03.webp",
+    "res": 2048
+   }
+  },
+  {
+   "half": 4096,
+   "color": {
+    "type": "file",
+    "src": "color_04.webp",
+    "res": 4096
+   },
+   "height": {
+    "src": "height_04.bin",
+    "res": 2048,
+    "min": 13.4141,
+    "max": 107.247
+   },
+   "aux": {
+    "src": "aux_04.webp",
+    "res": 2048
+   }
+  },
+  {
+   "half": 8192,
+   "color": {
+    "type": "file",
+    "src": "color_05.webp",
+    "res": 4096
+   },
+   "height": {
+    "src": "height_05.bin",
+    "res": 2048,
+    "min": 12.2575,
+    "max": 213.3321
+   },
+   "aux": {
+    "src": "aux_05.webp",
+    "res": 2048
+   }
+  },
+  {
+   "half": 16384,
+   "color": {
+    "type": "file",
+    "src": "color_06.webp",
+    "res": 4096
+   },
+   "height": {
+    "src": "height_06.bin",
+    "res": 2048,
+    "min": 11.5,
+    "max": 277.2652
+   },
+   "aux": {
+    "src": "aux_06.webp",
+    "res": 2048
+   }
+  },
+  {
+   "half": 32768,
+   "color": {
+    "type": "file",
+    "src": "color_07.webp",
+    "res": 4096
+   },
+   "height": {
+    "src": "height_07.bin",
+    "res": 2048,
+    "min": 5.9624,
+    "max": 357.3568
+   },
+   "aux": {
+    "src": "aux_07.webp",
+    "res": 2048
+   }
+  },
+  {
+   "half": 65536,
+   "color": {
+    "type": "file",
+    "src": "color_08.webp",
+    "res": 4096
+   },
+   "height": {
+    "src": "height_08.bin",
+    "res": 2048,
+    "min": -48.3932,
+    "max": 743.6907
+   },
+   "aux": {
+    "src": "aux_08.webp",
+    "res": 2048
+   }
+  },
+  {
+   "half": 131072,
+   "color": {
+    "type": "file",
+    "src": "color_09.webp",
+    "res": 4096
+   },
+   "height": {
+    "src": "height_09.bin",
+    "res": 2048,
+    "min": -48.2767,
+    "max": 1471.1826
+   },
+   "aux": {
+    "src": "aux_09.webp",
+    "res": 2048
+   }
+  },
+  {
+   "half": 262144,
+   "color": {
+    "type": "file",
+    "src": "color_10.webp",
+    "res": 4096
+   },
+   "height": {
+    "src": "height_10.bin",
+    "res": 2048,
+    "min": -58.1578,
+    "max": 1988.0261
+   },
+   "aux": {
+    "src": "aux_10.webp",
+    "res": 2048
+   }
+  }
+ ],
+ "attribution": [
+  "Contains modified Copernicus Sentinel data 2025-2026",
+  "\u00a9 ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium (CC BY 4.0)",
+  "Map data \u00a9 OpenStreetMap contributors (ODbL)",
+  "Building footprints: Overture Maps Foundation, Microsoft, Google Open Buildings (ODbL / CC BY 4.0)",
+  "\u00a9 DLR e.V. 2010-2014 and \u00a9 Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved (GLO-30)"
+ ]
+}

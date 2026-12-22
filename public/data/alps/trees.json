@@ -1,0 +1,44 @@
+{
+ "count": 320000,
+ "stride": 6,
+ "format": "float32le",
+ "fields": [
+  "x",
+  "z",
+  "groundAlt",
+  "height",
+  "crownRadius",
+  "type"
+ ],
+ "types": [
+  "spruce",
+  "larch",
+  "broadleaf"
+ ],
+ "sortedBy": "distance",
+ "countWithin": {
+  "100": 11,
+  "250": 275,
+  "500": 2435,
+  "1000": 22607,
+  "2000": 97267,
+  "3000": 188638,
+  "5000": 229428,
+  "7500": 282914,
+  "10000": 319995
+ },
+ "detectedWithin": {
+  "250": 275,
+  "500": 2435,
+  "1000": 22607,
+  "2000": 97267,
+  "3000": 188627
+ },
+ "individualRadius": 3000.0,
+ "sampledRadius": 10000.0,
+ "perType": [
+  220117,
+  33513,
+  66370
+ ]
+}

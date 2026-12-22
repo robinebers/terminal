@@ -1,0 +1,54 @@
+#!/usr/bin/env node
+// End-to-end check of the real app: builds with Vite, serves dist, walks boot → title → briefing → loading → flight, saves a screenshot per step.
+//   node tools/play.mjs [--site palm] [--out shots/play] [--fly 6] [--build 0]
+import { chromium } from 'playwright-core';
+import { execSync } from 'node:child_process';
+import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path';
+const ROOT = path.resolve(import.meta.dirname, '..'); const a = process.argv.slice(2); const opt = (k, d) => { const i = a.indexOf('--' + k); return i < 0 ? d : a[i + 1]; };
+const site = opt('site', 'palm'), out = path.resolve(ROOT, opt('out', 'shots/play')), fly = +opt('fly', 6); fs.mkdirSync(out, { recursive: true });
+if (!opt('url') && opt('build', '1') !== '0') execSync('npx vite build --logLevel error', { cwd: ROOT, stdio: 'inherit' });
+const D = path.join(ROOT, 'dist'); const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.woff2': 'font/woff2', '.glb': 'model/gltf-binary', '.svg': 'image/svg+xml', '.m4a': 'audio/mp4', '.ogg': 'audio/ogg', '.mp3': 'audio/mpeg' };
+const srv = http.createServer((q, r) => { let p = decodeURIComponent(new URL(q.url, 'http://x').pathname); if (p === '/') p = '/index.html'; const f = path.join(D, path.normalize(p)); if (!f.startsWith(D) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.statusCode = 404; return r.end(); } r.setHeader('content-type', MIME[path.extname(f)] ?? 'application/octet-stream'); fs.createReadStream(f).pipe(r); }).listen(0, '127.0.0.1');
+await new Promise((r) => srv.once('listening', r));
+execSync('while ! mkdir /tmp/sky_lock_gpu 2>/dev/null; do p=$(cat /tmp/sky_lock_gpu/pid 2>/dev/null); [ -n "$p" ] && ! kill -0 $p 2>/dev/null && rm -rf /tmp/sky_lock_gpu; sleep 0.4; done; echo ' + process.pid + ' > /tmp/sky_lock_gpu/pid', { shell: '/bin/bash' });
+const free = () => { try { fs.rmSync('/tmp/sky_lock_gpu', { recursive: true, force: true }); } catch {} }; process.on('exit', free);
+const b = await chromium.launch({ channel: 'chrome', headless: true, args: ['--enable-unsafe-webgpu', '--use-angle=metal', '--ignore-gpu-blocklist', '--mute-audio', '--autoplay-policy=no-user-gesture-required'] }); const p = await b.newPage({ viewport: { width: 1920, height: 1080 } }); let errs = 0;
+p.on('console', (m) => { if (m.type() === 'error' && !/Failed to load/.test(m.text())) { errs++; console.error('PAGE', m.text().slice(0, 700)); } }); p.on('pageerror', (e) => { errs++; console.error('EXC', (e.stack ?? e.message).slice(0, 900)); }); p.on('response', (r) => { if (r.status() >= 400) console.error(r.status(), r.url().slice(0, 140)); });
+const shot = async (n) => { await p.screenshot({ path: `${out}/${n}.png` }); console.log('·', n); }; const wait = (ms) => p.waitForTimeout(ms);
+await p.goto(`${opt('url', `http://127.0.0.1:${srv.address().port}`)}/${opt('full') ? '?demo=1' : ''}`); /* --url: test a server that is already running */ await wait(1200); await shot('0_boot'); await p.getByRole('button', { name: /begin/i }).first().click(); await wait(1800); if (!(await p.evaluate(() => !!terminal.audio))) { errs++; console.error('no sound engine after the start button'); } await shot('1_title');
+await p.evaluate((s) => terminal.ui.showBriefing(s), site); await p.evaluate((s) => terminal.ui.onPick?.(s), site); await wait(900); await shot('2_brief'); const t0 = Date.now(); await p.evaluate((s) => terminal.ui.onBoard?.(s), site); await wait(700); await shot('3_loading');
+for (let i = 0; i < 90; i++) { if (await p.evaluate(() => terminal.live?.state.phase === 'aircraft')) break; if (errs || i === 89) { await shot('x_stuck'); console.error('did not board', errs); await b.close(); process.exit(1); } await wait(500); } console.log(`boarded after ${((Date.now() - t0) / 1000).toFixed(1)} s`, 'sound', await p.evaluate(() => { const a = terminal.audio, k = [...(a?.buf?.keys() ?? [])]; return `${a?.live?.state} ${k.length} buffers, music ${k.filter((x) => x.startsWith('m:')).length}`; })); await wait(fly * 1000); await shot('4_flight');
+console.log(JSON.stringify(await p.evaluate(() => { const s = terminal.live.state; return { t: s.t, phase: s.phase, scale: terminal.live.engine.quality.renderScale, tier: terminal.live.engine.quality.clouds, picture: `${document.getElementById('view').width}x${document.getElementById('view').height}`, frames: terminal.live.engine.frame }; }))); if (opt('tour')) { // the instruments over real flight, one screenshot per situation
+  const go = (ph, h, w, n, pre = '') => p.evaluate(`{ const L = terminal.live; ${pre}; L.sim.debugStart('${ph}', { altAGL: ${h} }); L.director.reset(); L.engine.cutTo(); }`).then(() => wait(w)).then(() => shot(n));
+  await go('freefall', 2700, 3200, 't1_freefall'); await go('freefall', 1330, 1800, 't2_pull'); await go('canopy', 700, 3500, 't3_canopy'); await go('canopy', 42, 2600, 't4_flare'); await wait(9500); await shot('t5_landed'); await wait(7000); await shot('t6_results');
+}
+if (opt('hands')) { // real key presses against the real app; every line is a check
+  const st = () => p.evaluate(() => { const s = terminal.live.state, q = s.player; return { ph: s.phase, h: q.heading, fall: q.fallRate, gs: q.groundSpeed, alt: q.altimeter, bl: s.canopy.brakeL, br: s.canopy.brakeR, view: terminal.live.director.view, t: s.t, paused: terminal.ui.paused, muted: terminal.ui.settings.muted, units: terminal.ui.settings.units }; });
+  const jump = (ph, h) => p.evaluate(([ph, h]) => { const L = terminal.live; L.sim.debugStart(ph, { altAGL: h }); L.director.reset(); L.engine.cutTo(); }, [ph, h]); let bad = 0; const check = (n, ok, d) => { if (!ok) bad++; console.log(ok ? '  ok  ' : '  FAIL', n, d); }; const turn = (a, b) => ((b - a + 540) % 360) - 180; const f = (x) => x.toFixed(1);
+  await jump('freefall', 3400); await wait(900); let a = await st(); await p.keyboard.down('d'); await wait(1500); await p.keyboard.up('d'); let b = await st(); check('D turns right in freefall', turn(a.h, b.h) > 15, f(turn(a.h, b.h)) + ' deg');
+  await wait(500); a = await st(); await p.keyboard.down('a'); await wait(1500); await p.keyboard.up('a'); b = await st(); check('A turns left', turn(a.h, b.h) < -15, f(turn(a.h, b.h)) + ' deg');
+  await wait(700); a = await st(); await p.keyboard.down('w'); await wait(5000); b = await st(); await p.keyboard.up('w'); check('W dives', b.fall > a.fall + 7, `${f(a.fall)} -> ${f(b.fall)} m/s`);
+  await wait(1200); a = await st(); await p.keyboard.down('Shift'); await wait(3000); b = await st(); await p.keyboard.up('Shift'); check('Shift tracks', b.gs > a.gs + 5, `${f(a.gs)} -> ${f(b.gs)} m/s over the ground`);
+  await p.keyboard.press('c'); await wait(200); b = await st(); check('C changes camera', b.view === 'helmet', b.view); await p.keyboard.press('c'); await p.keyboard.press('c'); await wait(100);
+  await p.keyboard.press('Tab'); await wait(100); b = await st(); check('Tab changes units', b.units === 'metric', b.units); await p.keyboard.press('Tab'); await p.keyboard.press('m'); await wait(100); b = await st(); check('M mutes', b.muted === true, b.muted); await p.keyboard.press('m');
+  await p.keyboard.press('p'); await wait(300); a = await st(); await wait(500); b = await st(); check('P pauses the world', a.paused && b.t === a.t, `t ${f(a.t)} = ${f(b.t)}`); await shot('h_pause'); await p.keyboard.press('p'); await wait(500); b = await st(); check('P resumes', !b.paused && b.t > a.t, `t ${f(b.t)}`);
+  await jump('freefall', 1300); await wait(500); await p.keyboard.press('Space'); await wait(700); b = await st(); check('Space pulls', b.ph === 'deploy' || b.ph === 'canopy', b.ph); await wait(9500); b = await st(); check('canopy opens', b.ph === 'canopy' && b.fall < 8, `${b.ph} ${f(b.fall)} m/s down`);
+  a = await st(); await p.keyboard.down('a'); await wait(2200); b = await st(); await p.keyboard.up('a'); check('A pulls the left toggle', b.bl > 0.5 && b.br < 0.2 && turn(a.h, b.h) < -20, `L ${f(b.bl)} R ${f(b.br)} turn ${f(turn(a.h, b.h))}`);
+  await wait(1800); await p.keyboard.down('Space'); await wait(900); b = await st(); await p.keyboard.up('Space'); check('Space flares with both', b.bl > 0.7 && b.br > 0.7, `L ${f(b.bl)} R ${f(b.br)}`);
+  await p.keyboard.press('r'); await wait(900); b = await st(); check('R starts a new jump', b.ph === 'aircraft' && b.t < -25, `${b.ph} t ${f(b.t)}`); console.log(bad ? `${bad} CONTROL CHECKS FAILED` : 'all control checks passed'); if (bad) errs++;
+}
+if (opt('full')) { // one uninterrupted jump on autopilot, simulated faster than real time, with the interface fed every step
+  const marks = [];
+  for (let k = 0; k < 400; k++) {
+    const r = await p.evaluate(() => { const { live: L, ui, pilot } = terminal; const s = L.sim.state; for (let i = 0; i < 60 && !(s.phase === 'landed' && s.phaseT > 3); i++) { L.sim.step(1 / 60, pilot.update(1 / 60)); L.recorder.push(s); ui.update(s, 1 / 60); } return { t: +s.t.toFixed(1), ph: s.phase, end: s.phase === 'landed' && s.phaseT > 3 }; });
+    if (marks.at(-1)?.ph !== r.ph) { marks.push(r); } if (r.end) break;
+  }
+  console.log('phases', marks.map((m) => `${m.ph}@${m.t}`).join(' ')); for (let i = 0; i < 40 && !(await p.evaluate(() => terminal.ui.screen === 'results')); i++) await wait(400); await wait(1800); await shot('f1_results'); console.log('stats', JSON.stringify(await p.evaluate(() => terminal.live.sim.state.stats)));
+  await p.evaluate(() => terminal.ui.onReplay?.()); await wait(1500); await shot('f2_replay'); await p.evaluate(() => { terminal.live.playback.seek(18); terminal.live.engine.cutTo(); }); await wait(2500); await shot('f3_replay'); await p.evaluate(() => { const b = terminal.live.playback; b.seek(b.rec.end - 9); terminal.live.engine.cutTo(); }); await wait(2600); await shot('f4_replay'); console.log('replay', await p.evaluate(() => terminal.live.playback ? terminal.live.director.shotName + ' t=' + terminal.live.playback.t.toFixed(1) : 'ended'));
+}
+if (opt('then')) { // leave this jump and board another one: checks teardown and reuse of the canvas
+  const nx = opt('then'); await p.evaluate(() => { terminal.ui.onQuit?.(); }); await wait(400); await p.evaluate((s) => { terminal.ui.showBriefing(s); terminal.ui.onPick?.(s); terminal.ui.onBoard?.(s); }, nx);
+  for (let i = 0; i < 80; i++) { if (await p.evaluate((s) => terminal.live?.site.id === s && terminal.live.state.phase === 'aircraft', nx)) break; if (errs || i === 79) { await shot('y_stuck'); console.error('second jump did not board'); await b.close(); process.exit(1); } await wait(500); }
+  await wait(3500); await shot('5_second'); console.log('second jump running:', nx);
+}
+if (errs) console.error(errs, 'errors'); await b.close(); srv.close(); process.exit(errs ? 1 : 0);

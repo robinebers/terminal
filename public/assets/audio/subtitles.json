@@ -1,0 +1,337 @@
+{
+ "palm": {
+  "two_minutes": {
+   "who": "pilot",
+   "text": "Two minutes. Check your handles.",
+   "seconds": 2.0867
+  },
+  "thirty_seconds": {
+   "who": "pilot",
+   "text": "Thirty seconds.",
+   "seconds": 1.2264
+  },
+  "door": {
+   "who": "jumpmaster",
+   "text": "Door.",
+   "seconds": 0.605
+  },
+  "spot_check": {
+   "who": "jumpmaster",
+   "text": "Trunk, crescent, runway. Spot’s good.",
+   "seconds": 1.9676
+  },
+  "clear": {
+   "who": "jumpmaster",
+   "text": "Clear of traffic. Clear below.",
+   "seconds": 1.4205
+  },
+  "climb_out": {
+   "who": "jumpmaster",
+   "text": "Climb out.",
+   "seconds": 0.734
+  },
+  "ready": {
+   "who": "jumpmaster",
+   "text": "Ready.",
+   "seconds": 0.6124
+  },
+  "set": {
+   "who": "jumpmaster",
+   "text": "Set.",
+   "seconds": 0.5347
+  },
+  "go": {
+   "who": "jumpmaster",
+   "text": "Go!",
+   "seconds": 0.6054
+  },
+  "radio_canopy_good": {
+   "who": "radio",
+   "text": "Good canopy. Stay over the grass, clear of the runway.",
+   "seconds": 3.1637
+  },
+  "radio_landing_pattern": {
+   "who": "radio",
+   "text": "Turn into wind, over the grass. Hands up.",
+   "seconds": 2.6708
+  },
+  "radio_flare": {
+   "who": "radio",
+   "text": "Flare, flare, flare.",
+   "seconds": 1.3369
+  },
+  "radio_welcome": {
+   "who": "radio",
+   "text": "Welcome to the Palm. That was a good one.",
+   "seconds": 2.4471
+  }
+ },
+ "alps": {
+  "two_minutes": {
+   "who": "pilot",
+   "text": "Two minutes. Check your handles.",
+   "seconds": 2.4199
+  },
+  "thirty_seconds": {
+   "who": "pilot",
+   "text": "Thirty seconds.",
+   "seconds": 1.7033
+  },
+  "door": {
+   "who": "jumpmaster",
+   "text": "Door’s open. Mind the skid.",
+   "seconds": 1.9403
+  },
+  "spot_check": {
+   "who": "jumpmaster",
+   "text": "Meadow’s in sight. Mist is burning off.",
+   "seconds": 2.525
+  },
+  "clear": {
+   "who": "jumpmaster",
+   "text": "Clear below.",
+   "seconds": 1.145
+  },
+  "climb_out": {
+   "who": "jumpmaster",
+   "text": "Out on the skid. Hold the strut.",
+   "seconds": 2.015
+  },
+  "ready": {
+   "who": "jumpmaster",
+   "text": "Ready.",
+   "seconds": 0.7901
+  },
+  "set": {
+   "who": "jumpmaster",
+   "text": "Set.",
+   "seconds": 0.7506
+  },
+  "go": {
+   "who": "jumpmaster",
+   "text": "Go!",
+   "seconds": 0.8234
+  },
+  "radio_canopy_good": {
+   "who": "radio",
+   "text": "Good canopy. Stay in the middle of the valley, away from the walls.",
+   "seconds": 3.5596
+  },
+  "radio_landing_pattern": {
+   "who": "radio",
+   "text": "Long meadow, straight ahead. Into the wind.",
+   "seconds": 2.6533
+  },
+  "radio_flare": {
+   "who": "radio",
+   "text": "Flare, flare, flare.",
+   "seconds": 1.634
+  },
+  "radio_welcome": {
+   "who": "radio",
+   "text": "Welcome to Lauterbrunnen.",
+   "seconds": 1.9358
+  }
+ },
+ "canyon": {
+  "two_minutes": {
+   "who": "pilot",
+   "text": "Two minutes. Check your handles.",
+   "seconds": 1.727
+  },
+  "thirty_seconds": {
+   "who": "pilot",
+   "text": "Thirty seconds.",
+   "seconds": 1.3156
+  },
+  "door": {
+   "who": "jumpmaster",
+   "text": "Door.",
+   "seconds": 0.5908
+  },
+  "spot_check": {
+   "who": "jumpmaster",
+   "text": "River’s behind us, platform’s below. Good spot.",
+   "seconds": 2.7273
+  },
+  "clear": {
+   "who": "jumpmaster",
+   "text": "Clear below. Nothing but canyon.",
+   "seconds": 1.6909
+  },
+  "climb_out": {
+   "who": "jumpmaster",
+   "text": "Climb out.",
+   "seconds": 0.8599
+  },
+  "ready": {
+   "who": "jumpmaster",
+   "text": "Ready.",
+   "seconds": 0.662
+  },
+  "set": {
+   "who": "jumpmaster",
+   "text": "Set.",
+   "seconds": 0.6069
+  },
+  "go": {
+   "who": "jumpmaster",
+   "text": "Go!",
+   "seconds": 0.6892
+  },
+  "radio_canopy_good": {
+   "who": "radio",
+   "text": "Good canopy. Stay over the platform, well back from the river.",
+   "seconds": 3.4192
+  },
+  "radio_landing_pattern": {
+   "who": "radio",
+   "text": "Flat ground ahead. Into wind, hands up.",
+   "seconds": 2.5465
+  },
+  "radio_flare": {
+   "who": "radio",
+   "text": "Flare, flare, flare.",
+   "seconds": 1.3946
+  },
+  "radio_welcome": {
+   "who": "radio",
+   "text": "You’re down. It’s a long walk out.",
+   "seconds": 1.8719
+  }
+ },
+ "everest": {
+  "two_minutes": {
+   "who": "pilot",
+   "text": "Two minutes. Stay on the oxygen.",
+   "seconds": 1.7185
+  },
+  "thirty_seconds": {
+   "who": "pilot",
+   "text": "Thirty seconds. Last deep breaths.",
+   "seconds": 1.8255
+  },
+  "door": {
+   "who": "jumpmaster",
+   "text": "Door. It’s cold, keep moving your hands.",
+   "seconds": 2.2104
+  },
+  "spot_check": {
+   "who": "jumpmaster",
+   "text": "Airstrip’s below. That’s Everest, on the nose.",
+   "seconds": 2.6019
+  },
+  "clear": {
+   "who": "jumpmaster",
+   "text": "Clear below.",
+   "seconds": 1.1529
+  },
+  "climb_out": {
+   "who": "jumpmaster",
+   "text": "Mask off. Climb out.",
+   "seconds": 1.5005
+  },
+  "ready": {
+   "who": "jumpmaster",
+   "text": "Ready.",
+   "seconds": 0.8317
+  },
+  "set": {
+   "who": "jumpmaster",
+   "text": "Set.",
+   "seconds": 0.8001
+  },
+  "go": {
+   "who": "jumpmaster",
+   "text": "Go!",
+   "seconds": 0.8461
+  },
+  "radio_canopy_good": {
+   "who": "radio",
+   "text": "Good canopy. It’ll feel fast, that’s the altitude. Head for the strip.",
+   "seconds": 4.7603
+  },
+  "radio_landing_pattern": {
+   "who": "radio",
+   "text": "Line up with the strip. You’ll carry more speed than you’re used to.",
+   "seconds": 3.8823
+  },
+  "radio_flare": {
+   "who": "radio",
+   "text": "Flare now, all the way down.",
+   "seconds": 2.5431
+  },
+  "radio_welcome": {
+   "who": "radio",
+   "text": "Welcome to Syangboche. Breathe slowly.",
+   "seconds": 3.0036
+  }
+ },
+ "giza": {
+  "two_minutes": {
+   "who": "pilot",
+   "text": "Two minutes. Check your handles.",
+   "seconds": 1.7097
+  },
+  "thirty_seconds": {
+   "who": "pilot",
+   "text": "Thirty seconds.",
+   "seconds": 1.1825
+  },
+  "door": {
+   "who": "loadmaster",
+   "text": "Ramp.",
+   "seconds": 0.7258
+  },
+  "spot_check": {
+   "who": "loadmaster",
+   "text": "Pyramids in sight. Good spot.",
+   "seconds": 1.988
+  },
+  "clear": {
+   "who": "loadmaster",
+   "text": "Clear of traffic. Clear below.",
+   "seconds": 1.7356
+  },
+  "climb_out": {
+   "who": "loadmaster",
+   "text": "To the edge of the ramp.",
+   "seconds": 1.7786
+  },
+  "ready": {
+   "who": "loadmaster",
+   "text": "Ready.",
+   "seconds": 0.6521
+  },
+  "set": {
+   "who": "loadmaster",
+   "text": "Set.",
+   "seconds": 0.5415
+  },
+  "go": {
+   "who": "loadmaster",
+   "text": "Go!",
+   "seconds": 0.6494
+  },
+  "radio_canopy_good": {
+   "who": "radio",
+   "text": "Good canopy. Stay on the desert side, well clear of the pyramids.",
+   "seconds": 3.9334
+  },
+  "radio_landing_pattern": {
+   "who": "radio",
+   "text": "Open sand ahead. Into the wind, hands up.",
+   "seconds": 2.9225
+  },
+  "radio_flare": {
+   "who": "radio",
+   "text": "Flare, flare, flare.",
+   "seconds": 1.395
+  },
+  "radio_welcome": {
+   "who": "radio",
+   "text": "Welcome to Giza. They have been waiting a while.",
+   "seconds": 2.7295
+  }
+ }
+}

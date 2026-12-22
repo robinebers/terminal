@@ -1,0 +1,219 @@
+{
+ "version": 1,
+ "site": "canyon",
+ "origin": {
+  "lat": 36.0905,
+  "lon": -112.1225,
+  "alt": 1143.75
+ },
+ "levels": [
+  {
+   "half": 256.0,
+   "color": {
+    "type": "file",
+    "src": "color_00.webp",
+    "res": 4096
+   },
+   "height": {
+    "src": "height_00.bin",
+    "res": 2048,
+    "min": 940.0795,
+    "max": 1153.7542
+   },
+   "aux": {
+    "src": "aux_00.webp",
+    "res": 2048
+   }
+  },
+  {
+   "half": 512.0,
+   "color": {
+    "type": "file",
+    "src": "color_01.webp",
+    "res": 4096
+   },
+   "height": {
+    "src": "height_01.bin",
+    "res": 2048,
+    "min": 781.0701,
+    "max": 1199.7733
+   },
+   "aux": {
+    "src": "aux_01.webp",
+    "res": 2048
+   }
+  },
+  {
+   "half": 1024.0,
+   "color": {
+    "type": "file",
+    "src": "color_02.webp",
+    "res": 4096
+   },
+   "height": {
+    "src": "height_02.bin",
+    "res": 2048,
+    "min": 726.1253,
+    "max": 1640.618
+   },
+   "aux": {
+    "src": "aux_02.webp",
+    "res": 2048
+   }
+  },
+  {
+   "half": 2048.0,
+   "color": {
+    "type": "file",
+    "src": "color_03.webp",
+    "res": 4096
+   },
+   "height": {
+    "src": "height_03.bin",
+    "res": 2048,
+    "min": 724.2236,
+    "max": 1841.8401
+   },
+   "aux": {
+    "src": "aux_03.webp",
+    "res": 2048
+   }
+  },
+  {
+   "half": 4096.0,
+   "color": {
+    "type": "file",
+    "src": "color_04.webp",
+    "res": 4096
+   },
+   "height": {
+    "src": "height_04.bin",
+    "res": 2048,
+    "min": 722.3965,
+    "max": 2220.6418
+   },
+   "aux": {
+    "src": "aux_04.webp",
+    "res": 2048
+   }
+  },
+  {
+   "half": 8192.0,
+   "color": {
+    "type": "file",
+    "src": "color_05.webp",
+    "res": 4096
+   },
+   "height": {
+    "src": "height_05.bin",
+    "res": 2048,
+    "min": 710.4677,
+    "max": 2323.4639
+   },
+   "aux": {
+    "src": "aux_05.webp",
+    "res": 2048
+   }
+  },
+  {
+   "half": 16384.0,
+   "color": {
+    "type": "file",
+    "src": "color_06.webp",
+    "res": 4096
+   },
+   "height": {
+    "src": "height_06.bin",
+    "res": 2048,
+    "min": 684.5909,
+    "max": 2618.7793
+   },
+   "aux": {
+    "src": "aux_06.webp",
+    "res": 2048
+   }
+  },
+  {
+   "half": 32768.0,
+   "color": {
+    "type": "file",
+    "src": "color_07.webp",
+    "res": 4096
+   },
+   "height": {
+    "src": "height_07.bin",
+    "res": 2048,
+    "min": 590.4482,
+    "max": 2801.623
+   },
+   "aux": {
+    "src": "aux_07.webp",
+    "res": 2048
+   }
+  },
+  {
+   "half": 65536.0,
+   "color": {
+    "type": "file",
+    "src": "color_08.webp",
+    "res": 4096
+   },
+   "height": {
+    "src": "height_08.bin",
+    "res": 2048,
+    "min": 535.8956,
+    "max": 2805.418
+   },
+   "aux": {
+    "src": "aux_08.webp",
+    "res": 2048
+   }
+  },
+  {
+   "half": 131072.0,
+   "color": {
+    "type": "file",
+    "src": "color_09.webp",
+    "res": 4096
+   },
+   "height": {
+    "src": "height_09.bin",
+    "res": 2048,
+    "min": 371.5303,
+    "max": 3828.8823
+   },
+   "aux": {
+    "src": "aux_09.webp",
+    "res": 2048
+   }
+  },
+  {
+   "half": 262144.0,
+   "color": {
+    "type": "file",
+    "src": "color_10.webp",
+    "res": 4096
+   },
+   "height": {
+    "src": "height_10.bin",
+    "res": 2048,
+    "min": 80.3901,
+    "max": 3797.1893
+   },
+   "aux": {
+    "src": "aux_10.webp",
+    "res": 2048
+   }
+  }
+ ],
+ "attribution": [
+  "Elevation: USGS 3D Elevation Program (public domain)",
+  "Imagery: USDA NAIP (public domain)",
+  "Contains modified Copernicus Sentinel data 2023-2025",
+  "Map data \u00a9 OpenStreetMap contributors (ODbL)"
+ ],
+ "imagerySun": {
+  "az": 92,
+  "el": 41
+ }
+}

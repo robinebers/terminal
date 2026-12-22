@@ -1,0 +1,10 @@
+{
+  "compilerOptions": {
+    "target": "ES2023", "module": "ESNext", "moduleResolution": "bundler",
+    "lib": ["ESNext", "DOM", "DOM.Iterable"], "types": ["@webgpu/types"],
+    "strict": true, "incremental": true, "tsBuildInfoFile": ".cache/tsbuildinfo", "noUnusedLocals": false, "noUnusedParameters": false,
+    "skipLibCheck": true, "noEmit": true, "allowImportingTsExtensions": true,
+    "isolatedModules": true, "verbatimModuleSyntax": true
+  },
+  "include": ["src"]
+}

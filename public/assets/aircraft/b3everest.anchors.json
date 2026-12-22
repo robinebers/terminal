@@ -1,0 +1,350 @@
+{
+ "kind": "b3everest",
+ "units": "metres, engine-local axes (+X right, +Y up, -Z forward); origin = src/sim/geometry.ts origin",
+ "ground_y": -0.77,
+ "anchors": {
+  "a_cam_step_l": [
+   -1.1356,
+   -0.654,
+   -2.0399
+  ],
+  "a_cam_step_r": [
+   -1.3424,
+   -0.654,
+   -2.1151
+  ],
+  "a_cam_grip_l": [
+   -0.9364,
+   1.06,
+   -1.6
+  ],
+  "a_cam_grip_r": [
+   -0.9597,
+   0.78,
+   -1.6
+  ],
+  "a_player_step_l": [
+   -1.1916,
+   -0.654,
+   -0.8529
+  ],
+  "a_player_step_r": [
+   -1.0884,
+   -0.654,
+   -1.0471
+  ],
+  "a_player_grip_l": [
+   -1.0556,
+   0.92,
+   -0.33
+  ],
+  "a_player_grip_r": [
+   -0.9431,
+   0.98,
+   -1.6
+  ],
+  "a_front_step_l": [
+   1.085,
+   -0.654,
+   -1.0453
+  ],
+  "a_front_step_r": [
+   1.195,
+   -0.654,
+   -0.8547
+  ],
+  "a_front_grip_l": [
+   0.9431,
+   0.98,
+   -1.6
+  ],
+  "a_front_grip_r": [
+   1.0556,
+   0.92,
+   -0.33
+  ],
+  "a_friend_b_step_l": [
+   1.085,
+   -0.654,
+   -1.0453
+  ],
+  "a_friend_b_step_r": [
+   1.195,
+   -0.654,
+   -0.8547
+  ],
+  "a_friend_b_grip_l": [
+   0.9431,
+   0.98,
+   -1.6
+  ],
+  "a_friend_b_grip_r": [
+   1.0556,
+   0.92,
+   -0.33
+  ],
+  "a_step": [
+   -1.22,
+   -0.654,
+   -0.95
+  ],
+  "a_float_grip_l": [
+   -0.9497,
+   0.9,
+   -1.6
+  ],
+  "a_float_grip_r": [
+   -1.0556,
+   0.92,
+   -0.33
+  ],
+  "a_door_sill": [
+   -0.88,
+   0.0,
+   -0.95
+  ],
+  "a_stand": [
+   -0.8,
+   0.52,
+   -0.95
+  ],
+  "a_exit": [
+   -1.56,
+   0.29,
+   -0.95
+  ],
+  "a_seat_1": [
+   -0.52,
+   0.56,
+   -0.62
+  ],
+  "a_seat_2": [
+   -0.5,
+   0.56,
+   -1.75
+  ],
+  "a_seat_3": [
+   0.55,
+   0.56,
+   -0.62
+  ],
+  "a_seat_4": [
+   0.02,
+   0.56,
+   -0.6
+  ]
+ },
+ "cameras": {
+  "cam_wing": {
+   "pos": [
+    -4.6,
+    0.55,
+    -2.9
+   ],
+   "look": [
+    -0.8,
+    0.25,
+    -0.8
+   ],
+   "fov": 42
+  },
+  "cam_tail": {
+   "pos": [
+    -1.15,
+    1.25,
+    4.4
+   ],
+   "look": [
+    -0.95,
+    0.25,
+    -0.6
+   ],
+   "fov": 42
+  },
+  "cam_strut": {
+   "pos": [
+    -2.35,
+    -0.3,
+    -2.75
+   ],
+   "look": [
+    -0.95,
+    0.22,
+    -0.75
+   ],
+   "fov": 52
+  },
+  "cam_cabin_fwd": {
+   "pos": [
+    0.02,
+    1.22,
+    -1.55
+   ],
+   "look": [
+    -0.42,
+    0.5,
+    -0.45
+   ],
+   "fov": 80
+  },
+  "cam_cabin_aft": {
+   "pos": [
+    0.1,
+    1.17,
+    -0.42
+   ],
+   "look": [
+    -0.22,
+    0.62,
+    -2.6
+   ],
+   "fov": 72
+  },
+  "cam_cockpit": {
+   "pos": [
+    0.05,
+    1.1,
+    -1.25
+   ],
+   "look": [
+    0.08,
+    0.62,
+    -2.9
+   ],
+   "fov": 66
+  },
+  "cam_belly": {
+   "pos": [
+    0.45,
+    -0.62,
+    -2.9
+   ],
+   "look": [
+    -0.55,
+    -0.25,
+    2.0
+   ],
+   "fov": 62
+  }
+ },
+ "spin": [
+  {
+   "node": "rotor_main",
+   "hub": "hub_main",
+   "blur": "blur_main",
+   "axis": [
+    0,
+    -1,
+    0
+   ],
+   "sign": 1,
+   "gear": 1
+  },
+  {
+   "node": "rotor_tail",
+   "hub": "hub_tail",
+   "blur": "blur_tail",
+   "axis": [
+    -1,
+    0,
+    0
+   ],
+   "sign": 1,
+   "gear": 5.3
+  }
+ ],
+ "door": {
+  "type": "slide",
+  "nodes": [
+   "door_L",
+   "door_R"
+  ],
+  "keys": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0.18,
+    0.075,
+    0,
+    0.03
+   ],
+   [
+    1,
+    0.085,
+    0,
+    1.12
+   ]
+  ],
+  "note": "offset at door value k: [k, outward (away from the centreline, x), up, aft (+z)]; exported pose is CLOSED offset 0"
+ },
+ "doorOpening": {
+  "x": -0.9041218466909245,
+  "y": [
+   0.02,
+   1.4
+  ],
+  "z": [
+   -1.555,
+   -0.375
+  ]
+ },
+ "controls": [],
+ "lights": {
+  "nav_green": [
+   1.275,
+   1.07,
+   4.78
+  ],
+  "nav_red": [
+   -1.275,
+   1.07,
+   4.78
+  ],
+  "nav_white": [
+   0.0,
+   1.08,
+   7.31
+  ],
+  "beacon_top": [
+   0.0,
+   2.555,
+   7.28
+  ],
+  "strobe_L": [
+   0.0,
+   0.335,
+   1.75
+  ],
+  "landing_N": [
+   -0.0,
+   -0.013,
+   -2.95
+  ],
+  "cabin_light_1": [
+   0.0,
+   1.38,
+   -1.15
+  ],
+  "jl_red": [
+   -0.8238,
+   1.094,
+   -1.499
+  ],
+  "jl_amber": [
+   -0.8238,
+   1.02,
+   -1.499
+  ],
+  "jl_green": [
+   -0.8238,
+   0.946,
+   -1.499
+  ]
+ },
+ "simSeatNote": "a_seat_n, a_stand and a_exit are BODY-ROOT positions copied from AIRCRAFT_GEOMETRY",
+ "triangles": 118468
+}

@@ -1,0 +1,17 @@
+node_modules
+dist
+.cache
+.venv
+__pycache__
+*.pyc
+*.tmp
+.DS_Store
+.env*
+.vercel
+.vercel-scope
+# raw material and recordings, several gigabytes
+assets_src
+shots
+# comparison pictures from development, not ours to publish
+docs/research/img
+docs/research/previews
